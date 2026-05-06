@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Escape Room – Planning Challenge</title>
+    <meta name="description" content="An interactive planning challenge for AI agents. Escape the room by solving logic and optimization puzzles.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="app-container">
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <!-- START SCREEN -->
+        <div id="screen-start" class="screen active">
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div class="badge" style="background: rgba(0, 242, 255, 0.1); color: var(--primary); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 1rem; border: 1px solid var(--primary);">MISSION: ESCAPE</div>
+                <h1>AI Escape Room</h1>
+                <p>Welcome, Agent. Your goal is to reach the terminal and escape. <br>To do that, you must demonstrate your planning capabilities across 3 levels.</p>
+                <button id="btn-start" class="btn btn-primary">Start Game</button>
+            </div>
+        </div>
+
+        <!-- LEVEL 1: ARRANGE THE PLAN -->
+        <div id="screen-level1" class="screen">
+            <h1>Level 1: Sequential Planning</h1>
+            <p>An AI must order tasks logically. Arrange the steps to get from point A to point B in a car.</p>
+            
+            <div id="sortable-list" class="sortable-list">
+                <!-- Items will be injected by JS -->
+            </div>
+
+            <div class="centered">
+                <button id="btn-check-l1" class="btn btn-primary">Check Answer</button>
+                <div id="feedback-l1" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- LEVEL 2: PATH PLANNING GRID -->
+        <div id="screen-level2" class="screen">
+            <h1 id="l2-title">Level 2: Spatial Navigation</h1>
+            <p id="l2-desc">Navigate the AI agent (Cyan Circle) from Start (S) to Goal (G). Avoid the obstacles (X).</p>
+            
+            <div class="grid-container" id="grid">
+                <!-- Grid cells injected by JS -->
+            </div>
+
+            <div class="centered">
+                <div id="move-counter" style="margin-bottom: 10px; font-weight: 600;">Moves: <span id="move-val">0</span> / <span id="move-limit">∞</span></div>
+                <div class="controls">
+                    <button class="btn btn-outline" onclick="moveAgent('up')">↑</button>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-outline" onclick="moveAgent('left')">←</button>
+                    <button class="btn btn-outline" onclick="moveAgent('down')">↓</button>
+                    <button class="btn btn-outline" onclick="moveAgent('right')">→</button>
+                </div>
+                <div id="feedback-l2" class="feedback"></div>
+                <button id="btn-next-l2" class="btn btn-primary hidden">Unlock Next Level</button>
+                <button id="btn-retry-l2" class="btn btn-outline hidden">Try Again</button>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: OPTIMAL PLAN -->
+        <div id="screen-level3" class="screen">
+            <h1>Level 3: Optimization</h1>
+            <p id="l3-desc">Choose the most efficient plan. Initially, speed is critical.</p>
+
+            <div class="plans-container" id="plans">
+                <div class="plan-card" data-plan="A">
+                    <h3>Plan A</h3>
+                    <div class="plan-info">5 Steps</div>
+                    <div class="plan-info">Cost: 100 Credits</div>
+                </div>
+                <div class="plan-card" data-plan="B">
+                    <h3>Plan B</h3>
+                    <div class="plan-info">8 Steps</div>
+                    <div class="plan-info">Cost: 20 Credits</div>
+                </div>
+                <div class="plan-card" data-plan="C">
+                    <h3>Plan C</h3>
+                    <div class="plan-info">6 Steps</div>
+                    <div class="plan-info">Cost: 50 Credits</div>
+                </div>
+            </div>
+
+            <div class="centered">
+                <div id="l3-question" style="margin-bottom: 20px; font-weight: 600;">What matters more? Time or Cost?</div>
+                <div id="l3-buttons">
+                    <button class="btn btn-outline" onclick="selectPriority('time')">Time (Fewer Steps)</button>
+                    <button class="btn btn-outline" onclick="selectPriority('cost')">Cost (Fewer Credits)</button>
+                </div>
+                <div id="feedback-l3" class="feedback"></div>
+                <button id="btn-finish" class="btn btn-primary hidden">Finalize Escape</button>
+            </div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="screen">
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <h1 style="color: var(--success); -webkit-text-fill-color: var(--success);">You Escaped!</h1>
+                <p>Mission Accomplished. You have successfully demonstrated core AI planning skills.</p>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 16px; width: 100%; max-width: 400px; margin-bottom: 2rem; border: 1px solid var(--border);">
+                    <h3 style="margin-bottom: 10px; color: var(--primary);">Lessons Learned:</h3>
+                    <ul style="text-align: left; color: var(--text-dim); list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;">✓ <strong>Goal-based Planning:</strong> Ordering tasks to achieve an outcome.</li>
+                        <li style="margin-bottom: 8px;">✓ <strong>Constraints:</strong> Operating within resource limits (moves/time).</li>
+                        <li>✓ <strong>Optimization:</strong> Balancing cost vs. performance.</li>
+                    </ul>
+                </div>
+
+                <button id="btn-restart" class="btn btn-outline">Restart System</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
